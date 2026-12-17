@@ -45,6 +45,16 @@ await page.goto(`http://localhost:${PORT}/?quality=${process.env.QUALITY ?? "hig
 await page.waitForTimeout(2500);
 await page.screenshot({ path: `${OUT}01-title.png` });
 
+// a first-time player who presses Play is taken to the start of the campaign (the prologue), not the shop
+await page.click('#launch');
+await page.waitForTimeout(500);
+const firstPlay = await page.evaluate(() => document.getElementById('new-run').classList.contains('visible'));
+console.log(firstPlay ? 'first Play opens a new campaign' : 'first Play did NOT open a new campaign');
+if (!firstPlay) errors.push('pageerror: first Play skipped the prologue');
+// from here on: a campaign whose prologue is flown, so Play goes to the hangar to pick the first ship
+await page.evaluate(() => localStorage.setItem('veil.campaign', JSON.stringify({ flags: { prologue: 'done' } })));
+await page.reload();
+await page.waitForTimeout(2500);
 await page.click('#launch');
 await page.waitForTimeout(1500);
 await page.screenshot({ path: `${OUT}02-hangar.png` });

@@ -484,7 +484,11 @@ function begin(m: MissionDef, checkpoint: number): void {
   game.input.requestPointerLock();
 }
 
-$('launch').addEventListener('click', () => openHangar());
+// Play: a first-time player (no campaign, prologue not flown) starts at the beginning, not in the shop
+$('launch').addEventListener('click', () => {
+  if (!campaign.started && !campaign.flags.prologue) startNewCampaign();
+  else openHangar();
+});
 /** New campaign: pick standard or hardcore, then off to the start. */
 function startNewCampaign(): void {
   show('title', true);
