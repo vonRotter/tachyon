@@ -1,12 +1,12 @@
 // Link with Couch Party Island (vonrotter.github.io/couch). When this game is opened from the
 // island's solo mode as ?profile=<id>&name=<name>&return=<url>&lang=en|no, saves are kept per
-// profile and a button leads back to the island. Opened any other way, nothing changes.
+// profile and a button leads back to Couch. Opened any other way, nothing changes.
 
 interface CouchSession { profile: string; name: string; back: string; lang: string }
 
 const SESSION_KEY = 'couch.session';
 
-/** Only send players back to the island's own site (or a local dev server). */
+/** Only send players back to Couch's own site (or a local dev server). */
 function safeBack(url: string | null): string {
   if (!url) return '';
   try {
@@ -45,12 +45,12 @@ export function profileKey(key: string): string {
   return couch ? `p.${couch.profile}.${key}` : key;
 }
 
-/** A small button back to the island, when opened from it. */
+/** A small button back to Couch, when opened from it. */
 export function mountBackButton(): void {
   if (!couch?.back) return;
   const a = document.createElement('a');
   a.href = couch.back;
-  a.textContent = couch.lang === 'no' ? `◀ Til øya${couch.name ? ` (${couch.name})` : ''}` : `◀ Back to the island${couch.name ? ` (${couch.name})` : ''}`;
+  a.textContent = couch.lang === 'no' ? `◀ Til Couch${couch.name ? ` (${couch.name})` : ''}` : `◀ Back to Couch${couch.name ? ` (${couch.name})` : ''}`;
   a.setAttribute('style', [
     'position:fixed', 'left:10px', 'bottom:10px', 'z-index:2147483000', 'padding:6px 12px', 'border-radius:999px',
     'background:rgba(255,255,255,0.88)', 'color:#2b2340', 'font:600 14px/1.2 Fredoka, system-ui, sans-serif',
